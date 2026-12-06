@@ -19,6 +19,7 @@
 #include "platform/ios_files.h"
 #include "platform/mac_layer.h"
 #include "platform/render_scale.h"
+#include "render/gpu_gles.h"
 #include "vfs/mod_archive.h"
 #include "gt3r_version.h"
 #include "gt4r_version.h"
@@ -250,8 +251,14 @@ bool App::init(int argc, char** argv) {
     // macOS: in full screen the menu bar comes down at the screen's top as in other apps.
     SDL_SetHint(SDL_HINT_VIDEO_MAC_FULLSCREEN_MENU_VISIBILITY, "1");
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight"); // phones and tablets: landscape, either way up
+    SDL_WindowFlags web_flags = 0;
+#if defined(SDL_PLATFORM_EMSCRIPTEN) && GT3R_GLES
+    // Web: an OpenGL window from the start. Otherwise SDL remakes the window when the GLES renderer is created, and a
+    // remade window on a page's one canvas comes back 1x1 (nothing to see).
+    web_flags = gt3r_gl_window_flags();
+#endif
     window_ = SDL_CreateWindow(kAppName, std::clamp(window_w, 320, 8192), std::clamp(window_h, 180, 8192),
-                               SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
+                               web_flags | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
                                    (mobile             ? SDL_WINDOW_FULLSCREEN
                                     : run_.windowless  ? SDL_WINDOW_HIDDEN | SDL_WINDOW_NOT_FOCUSABLE
                                     : scripted_        ? SDL_WINDOW_NOT_FOCUSABLE
@@ -269,6 +276,11 @@ bool App::init(int argc, char** argv) {
     // ignores it).
     gpu.pipeline_cache = user_data_dir() + "vulkan_pipelines.cache";
     gpu.angle = video_.gpu != settings::Gpu::GlesDriver;
+    // GT4R_GPU_DEBUG=1 (--env): GL error checks, logged where they show up (the web page's ?gldebug=1).
+    if (const char* v = SDL_getenv("GT4R_GPU_DEBUG")) gpu.debug = std::string(v) == "1";
+#if defined(SDL_PLATFORM_EMSCRIPTEN)
+    gpu.gles = true, gpu.angle = false; // Web: WebGL2 through the OpenGL ES renderer (SDL_GPU has no browser backend)
+#endif
     bool use_gpu = video_.gpu != settings::Gpu::Off;
     for (int i = 1; i < argc; ++i)
         if (std::string(argv[i]) == "--no-gpu") use_gpu = false;
@@ -280,7 +292,9 @@ bool App::init(int argc, char** argv) {
     if (gpu_) {
         renderer_ = gpu_->renderer2d();
         gpu_->warm_pipelines();
+#if !defined(SDL_PLATFORM_EMSCRIPTEN) // (web: WebGL is the main thread's only, so pipelines are built on first use)
         gt4_pipelines_.start(*gpu_);
+#endif
         if (!run_.windowless) gt3r::platform::keep_composited(window_); // (macOS: no switching between the display's two ways of showing a full screen)
     } else {
         if (use_gpu) LOG_WARN("3D drawing is not available; continuing with the 2D screens only");

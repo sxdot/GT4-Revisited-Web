@@ -2,6 +2,7 @@
 // records, Arcade. The lists are the scripts' own (Gran Turismo mode's event and present data), the rules the natives' and the
 // scripts' functions.
 
+#include <cstdlib>
 #include "gt4r/menu/save_editor.h"
 #include "gt4r/formats/db/race_labels.h"
 

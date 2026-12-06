@@ -1,5 +1,6 @@
 // Gran Turismo 4 Prologue's recorded runs (demonstration_prologue.h).
 
+#include <cstdlib>
 #include "gt4r/formats/replay/demonstration_prologue.h"
 
 #include "gt4r/save/codec.h"

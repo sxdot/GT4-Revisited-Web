@@ -4,6 +4,7 @@
 // read from the program's routines and what is judged from the scripts is in
 // docs/formats/menu.md ("Running").
 
+#include <cstdlib>
 #include "formats/gs_memory.h"
 #include "formats/tex1.h"
 #include "gt4r/menu/faces_car.h"

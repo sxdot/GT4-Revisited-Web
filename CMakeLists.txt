@@ -158,6 +158,16 @@ else()
   add_executable(gt4r ${GT4R_APP_SOURCES} ${GT3R_UI_SOURCES})
 endif()
 target_link_libraries(gt4r PRIVATE gt4r_engine gt3r_ui_fonts gt4r_app_icon)
+if(EMSCRIPTEN)
+  # Browser build (web/README.md): WebGL2 through the OpenGL ES renderer, threads (the page must be cross-origin
+  # isolated), and the disc read by URL (engine/gt3r/src/base/web_file.cpp).
+  target_link_options(gt4r PRIVATE
+    -pthread -fwasm-exceptions -sPTHREAD_POOL_SIZE=32
+    -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sFULL_ES3=1
+    -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=256MB -sMAXIMUM_MEMORY=4GB -sSTACK_SIZE=8MB
+    -sEXIT_RUNTIME=0 -sFORCE_FILESYSTEM=1 -lidbfs.js
+    -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,addRunDependency,removeRunDependency)
+endif()
 target_include_directories(gt4r SYSTEM PRIVATE ${GT3R_DIR}/third_party/stb)
 # Windows VR builds: the OpenXR loader next to gt4r.exe (the engine's Dependencies.cmake downloads it).
 if(GT3R_OPENXR_LOADER)

@@ -3,6 +3,7 @@
 // the favorites (MFavorite): the program's natives over GameState's saved blocks
 // (docs/formats/save.md; the natives' addresses there and in docs/formats/menu.md).
 
+#include <cstdlib>
 #include "gt4r/menu/game_internal.h"
 
 #include <algorithm>

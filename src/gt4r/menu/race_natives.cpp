@@ -1,6 +1,7 @@
 // The program's objects the race's menus call: MQuickWork (the program's class registered at
 // 0x1255F8; its fields and defaults at 0x127E60), docs/formats/menu.md "The race's menus".
 
+#include <cstdlib>
 #include "gt4r/menu/race_natives.h"
 
 #include "gt4r/menu/prologue_license.h"

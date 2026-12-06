@@ -2,6 +2,7 @@
 // the scripts see it. The members are the program's (registered at 0x141B90 and 0x14EF00);
 // docs/formats/save.md ("The car record") and docs/formats/menu.md ("A car") say what each does.
 
+#include <cstdlib>
 #include "gt4r/menu/game_internal.h"
 #include "gt4r/menu/faces_car.h"
 #include "gt4r/menu/runtime.h"

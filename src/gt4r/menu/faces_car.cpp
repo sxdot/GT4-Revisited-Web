@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "gt4r/menu/faces_car.h"
 
 #include <algorithm>

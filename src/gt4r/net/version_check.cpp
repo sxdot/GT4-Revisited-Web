@@ -49,9 +49,12 @@ std::string this_release_asset() {
 #elif defined(__x86_64__) || defined(_M_X64)
     constexpr bool arm64 = false;
 #else
-    return "";
+    (void)vr;
+    return ""; // (no release builds for this CPU, such as the web build's WebAssembly)
 #endif
+#if defined(__aarch64__) || defined(_M_ARM64) || defined(__x86_64__) || defined(_M_X64)
     return release_asset(rv::this_platform(), arm64, vr);
+#endif
 }
 
 void VersionCheck::start(const std::string& server, const GameVersion& ours, RvPlatform platform, int timeout_ms) {

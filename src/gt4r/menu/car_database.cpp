@@ -1,5 +1,6 @@
 // The Car database page's facts: menu/car_database.h.
 
+#include <cstdlib>
 #include "gt4r/menu/car_database.h"
 
 #include "gt4r/menu/game_internal.h"

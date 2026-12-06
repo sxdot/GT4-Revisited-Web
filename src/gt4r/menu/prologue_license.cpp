@@ -2,6 +2,7 @@
 // scripts call (MLicense 0x15B4D0, MLicenseUnit 0x1582C0), a run's result as the license race's end records it (0x19ED58),
 // and the units' bytes for the saved game. docs/formats/prologue.md "The license tests".
 
+#include <cstdlib>
 #include "gt4r/menu/prologue_license.h"
 
 #include "gt4r/menu/game_internal.h"
