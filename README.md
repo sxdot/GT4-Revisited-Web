@@ -18,6 +18,8 @@
 
 # GT4-Revisited For Web
 
+[Play GT4 Revisited in your browser](https://www.gtmods.site/gt4/). Bring your own game disc image.
+
 [GT4 Revisited](https://github.com/matt-pulsipher/GT4-revisited), the reimplementation of
 *Gran Turismo 4* on GT3 Revisited's engine, compiled to **WebAssembly** so it runs in a web
 browser, with WebGL2 graphics. No emulator is involved.
